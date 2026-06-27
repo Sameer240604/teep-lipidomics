@@ -1,0 +1,13 @@
+Superclass,Ontology_Count,Pathways,Source_Databases
+Ceramides,29,Sphingolipid metabolism,LIPID MAPS
+Glycerophospholipids,25,Glycerophospholipid metabolism,"KEGG,LIPID MAPS"
+Sterols,20,Sterol / bile acid metabolism,"KEGG,LIPID MAPS"
+Glyco/Sulfo/Gangliosides,13,Sphingolipid metabolism,"LIPID MAPS,KEGG"
+Glycerolipids,10,Glycerolipid metabolism,"KEGG,LIPID MAPS"
+Lysophospholipids,9,Glycerophospholipid metabolism,"KEGG,LIPID MAPS"
+Oxidized phospholipids,7,Lipid peroxidation,LIPID MAPS
+N-acyl amides,7,Endocannabinoid / signaling,LIPID MAPS
+Sphingoid bases,4,Sphingolipid metabolism,LIPID MAPS
+Fatty acids,4,Fatty acid metabolism,"KEGG,LIPID MAPS"
+Cardiolipins,3,Mitochondrial lipid metabolism,"KEGG,LIPID MAPS"
+Sphingomyelins,2,Sphingolipid metabolism,LIPID MAPS
