@@ -1,0 +1,70 @@
+Phase 1: collecting PMIDs by year. Already have 11312.
+  2021: 1697 papers
+  2022: 1780 papers
+  2023: 1905 papers
+  2024: 2221 papers
+  2025: 2846 papers
+  2026: 1920 papers
+  total across years: 12369
+Phase 2: 11012 papers to download (batch 200).
+  stored 200/11012
+  stored 399/11012
+  stored 599/11012
+  stored 799/11012
+  stored 999/11012
+  stored 1199/11012
+  stored 1399/11012
+  stored 1599/11012
+  stored 1798/11012
+  stored 1998/11012
+  stored 2198/11012
+  stored 2398/11012
+  stored 2598/11012
+  stored 2798/11012
+  stored 2996/11012
+  stored 3196/11012
+  stored 3396/11012
+  stored 3596/11012
+  stored 3796/11012
+  stored 3996/11012
+  stored 4196/11012
+  stored 4396/11012
+  stored 4596/11012
+  stored 4796/11012
+  stored 4996/11012
+  stored 5196/11012
+  stored 5396/11012
+  stored 5596/11012
+  stored 5796/11012
+  stored 5996/11012
+  stored 6196/11012
+  stored 6396/11012
+  stored 6596/11012
+  stored 6796/11012
+  stored 6996/11012
+  stored 7196/11012
+  stored 7396/11012
+  stored 7596/11012
+  stored 7796/11012
+  stored 7996/11012
+  stored 8196/11012
+  stored 8396/11012
+  stored 8596/11012
+  stored 8796/11012
+  stored 8996/11012
+  stored 9196/11012
+  stored 9396/11012
+  stored 9596/11012
+  stored 9796/11012
+  stored 9996/11012
+  stored 10196/11012
+  stored 10396/11012
+  stored 10596/11012
+  stored 10796/11012
+  stored 10996/11012
+  stored 11008/11012
+
+Corpus: /Users/user/Desktop/TEEP PROJECT/lit_mining/corpus.db
+  PMIDs found      : 11312
+  Papers stored    : 11308
+  With abstracts   : 11176

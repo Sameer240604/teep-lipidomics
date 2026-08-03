@@ -1,0 +1,11 @@
+# Literature-mining pipeline dependencies
+# Core build (fetch, extract, associate, integrate, train) — required:
+scikit-learn>=1.3
+joblib>=1.3
+
+# Optional: higher-accuracy AI extraction (extract.py). Not required for the
+# free rule-based pipeline. Needs an Anthropic API key at runtime.
+# anthropic>=0.40
+
+# Note: fetching and database work use only the Python standard library
+# (urllib, sqlite3, xml) — no extra packages needed for those.

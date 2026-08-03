@@ -1322,6 +1322,38 @@ def generate_report(result, output_dir):
             lines.append(f"| {i+1} | {name} | {ont} | {gini} | {mz} | {rt} |")
     lines.append(f"")
 
+    # Literature evidence from the knowledge database (optional, degrades gracefully)
+    try:
+        import sys as _sys
+        _litdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lit_mining')
+        if _litdir not in _sys.path:
+            _sys.path.insert(0, _litdir)
+        if os.path.exists(os.path.join(_litdir, 'knowledge.db')):
+            import literature_lookup as _lit
+            _seen, _ev = set(), []
+            for _, row in imp_df.head(20).iterrows():
+                ont = str(row.get('Ontology', '')).strip()
+                if not ont or ont in ('nan', '') or ont in _seen:
+                    continue
+                _seen.add(ont)
+                info = _lit.lookup_lipid(ont, min_papers=2, top_n=3)
+                if info['associations']:
+                    assoc = "; ".join(
+                        f"{a['disease']} ({a['consensus']}, {a['n_papers']})"
+                        for a in info['associations'])
+                    _ev.append(f"| {ont} | {info['total_papers']} | {assoc} |")
+            if _ev:
+                lines.append(f"## Literature Evidence (Knowledge Database)")
+                lines.append(f"")
+                lines.append(f"Disease associations for the biomarker lipid classes, mined from PubMed (2021–2026).  ")
+                lines.append(f"")
+                lines.append(f"| Lipid class | Papers | Top disease associations (direction, # papers) |")
+                lines.append(f"|---|---|---|")
+                lines.extend(_ev)
+                lines.append(f"")
+    except Exception:
+        pass
+
     # Pathway enrichment
     lines.append(f"## Pathway Enrichment")
     lines.append(f"")

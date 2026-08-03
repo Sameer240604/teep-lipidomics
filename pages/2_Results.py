@@ -1,7 +1,18 @@
 import streamlit as st
 import os
+import sys
 import json
 import pandas as pd
+
+# --- Literature knowledge base (optional; degrades gracefully if absent) ---
+_LIT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lit_mining")
+if _LIT_DIR not in sys.path:
+    sys.path.insert(0, _LIT_DIR)
+try:
+    import literature_lookup as litlook
+    _LIT_OK = os.path.exists(os.path.join(_LIT_DIR, "knowledge.db"))
+except Exception:
+    litlook, _LIT_OK = None, False
 
 st.title("Results Dashboard")
 
@@ -120,6 +131,30 @@ with tab_bio:
                         'FDR': f"{vals['fdr']:.5f}" if vals['fdr'] is not None else '—',
                     })
                 st.dataframe(pd.DataFrame(treat_rows), use_container_width=True, hide_index=True)
+
+                # --- Literature evidence from the knowledge database ---
+                if _LIT_OK and b.get('ontology'):
+                    try:
+                        ev = litlook.lookup_lipid(b['ontology'], min_papers=2, top_n=5)
+                        if ev['associations']:
+                            st.markdown(
+                                f"**📚 Literature evidence** — {ev['total_papers']} papers "
+                                f"report **{ev['head_group']}**; top disease associations:")
+                            arrow = {'increased': '↑ up', 'decreased': '↓ down',
+                                     'mixed': '↕ mixed', 'unspecified': '– n/a'}
+                            lit_rows = [{
+                                'Disease': a['disease'],
+                                'Papers': a['n_papers'],
+                                'Direction': arrow.get(a['consensus'], a['consensus']),
+                                'Example PMIDs': a['pmids'],
+                            } for a in ev['associations']]
+                            st.dataframe(pd.DataFrame(lit_rows),
+                                         use_container_width=True, hide_index=True)
+                        else:
+                            st.caption(f"📚 No strong literature association for {ev['head_group']} "
+                                       f"({ev['total_papers']} papers mention it).")
+                    except Exception:
+                        pass
     else:
         st.info("No biomarker data available.")
 

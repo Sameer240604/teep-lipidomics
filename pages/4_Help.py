@@ -104,7 +104,7 @@ The system uses conservative rule-based inference. A mechanism is reported only 
 - **Small sample sizes** (n=3-7): Mann-Whitney U has limited statistical power. The minimum achievable p-value with n=5 vs n=5 is approximately 0.008.
 - **Dual significance tiers**: FDR-corrected strict threshold often yields zero significant hits with small n. The suggestive tier (uncorrected p < 0.05) captures biologically plausible candidates while being transparent about the evidence level.
 - **Putative identifications**: Most lipid IDs are based on m/z and RT matching only (Tier 2). MS2-confirmed identifications (Tier 1) are rare (typically 1-20% of features).
-- **Static pathway mapping**: The ontology-to-pathway mapping is curated but not connected to external databases (KEGG, LIPID MAPS) in this version.
+- **Static pathway mapping**: The ontology-to-pathway mapping is curated from the LIPID MAPS classification, not queried live from an external pathway database, in this version.
 - **No dose-response analysis**: Dose-response datasets (e.g., G1) require trend tests not currently implemented.
 
 ---

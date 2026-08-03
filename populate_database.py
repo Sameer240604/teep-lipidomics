@@ -4,7 +4,6 @@ Build lipid_knowledge.db from curated biological knowledge.
 Sources:
   - Project-verified ontology mappings (133 entries, manually validated)
   - LIPID MAPS classification system (lipid class hierarchy)
-  - KEGG pathway annotations (pathway assignments)
 
 Run once to create the database. The analysis pipeline then uses SQLite
 lookups instead of hardcoded Python dictionaries.
@@ -31,11 +30,10 @@ CREATE TABLE IF NOT EXISTS ontology_mapping (
 """
 
 # Curated mappings — every entry verified against the project's 10 datasets,
-# LIPID MAPS classification (https://www.lipidmaps.org/databases/lmsd/overview),
-# and KEGG pathway maps (map00600, map00564, map00561, map00071, map00100, map00120).
+# LIPID MAPS classification (https://www.lipidmaps.org/databases/lmsd/overview).
 
 ENTRIES = [
-    # --- Ceramides (LIPID MAPS: SP02, KEGG: map00600 Sphingolipid metabolism) ---
+    # --- Ceramides (LIPID MAPS: SP02) ---
     ('Cer_NS',    'Ceramides', 'N-acyl sphingosine',           'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Pro-apoptotic second messenger', 'LIPID MAPS', 'SP0201', 'Verified', None),
     ('Cer_NDS',   'Ceramides', 'N-acyl dihydrosphingosine',    'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Pro-apoptotic second messenger', 'LIPID MAPS', 'SP0202', 'Verified', None),
     ('Cer_NP',    'Ceramides', 'N-acyl phytosphingosine',      'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Structural ceramide',           'LIPID MAPS', 'SP0203', 'Verified', None),
@@ -66,23 +64,23 @@ ENTRIES = [
     ('PI_Cer',    'Ceramides', 'Phosphoinositol ceramide',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Inositol sphingolipid',          'LIPID MAPS', 'SP03',   'Verified', None),
     ('PE_Cer',    'Ceramides', 'Phosphoethanolamine ceramide', 'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Phosphosphingolipid',            'LIPID MAPS', 'SP03',   'Verified', None),
 
-    # --- Sphingomyelins (LIPID MAPS: SP03, KEGG: map00600) ---
+    # --- Sphingomyelins (LIPID MAPS: SP03) ---
     ('SM',        'Sphingomyelins', 'Sphingomyelin',           'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Major membrane sphingolipid; sphingomyelinase substrate', 'LIPID MAPS', 'SP0301', 'Verified', None),
     ('ASM',       'Sphingomyelins', 'Acidic sphingomyelin',    'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Acid sphingomyelinase substrate', 'LIPID MAPS', 'SP0301', 'Verified', None),
 
-    # --- Sphingoid bases (LIPID MAPS: SP01, KEGG: map00600) ---
+    # --- Sphingoid bases (LIPID MAPS: SP01) ---
     ('Sph',       'Sphingoid bases', 'Sphingosine',            'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Ceramidase product; pro-apoptotic',  'LIPID MAPS', 'SP0101', 'Verified', None),
     ('DHSph',     'Sphingoid bases', 'Dihydrosphingosine',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Sphingolipid biosynthesis intermediate', 'LIPID MAPS', 'SP0102', 'Verified', None),
     ('PhytoSph',  'Sphingoid bases', 'Phytosphingosine',       'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Plant/fungal sphingoid base',         'LIPID MAPS', 'SP0103', 'Verified', None),
     ('DEGSE',     'Sphingoid bases', 'Dehydrosphingosine ester', 'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Sphingoid base ester',              'LIPID MAPS', 'SP01',   'Verified', None),
 
-    # --- Glycerophospholipids (LIPID MAPS: GP, KEGG: map00564) ---
-    ('PC',        'Glycerophospholipids', 'Phosphatidylcholine',      'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Major membrane phospholipid',       'KEGG', 'C00157', 'Verified', None),
-    ('PE',        'Glycerophospholipids', 'Phosphatidylethanolamine', 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Membrane phospholipid; ferroptosis substrate', 'KEGG', 'C00350', 'Verified', None),
-    ('PS',        'Glycerophospholipids', 'Phosphatidylserine',       'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Apoptosis marker when externalized', 'KEGG', 'C02737', 'Verified', None),
-    ('PA',        'Glycerophospholipids', 'Phosphatidic acid',        'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Signaling lipid; biosynthesis precursor', 'KEGG', 'C00416', 'Verified', None),
-    ('PG',        'Glycerophospholipids', 'Phosphatidylglycerol',     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Cardiolipin precursor; bacterial membranes', 'KEGG', 'C00344', 'Verified', None),
-    ('PI',        'Glycerophospholipids', 'Phosphatidylinositol',     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PI signaling pathway substrate',     'KEGG', 'C01194', 'Verified', None),
+    # --- Glycerophospholipids (LIPID MAPS: GP) ---
+    ('PC',        'Glycerophospholipids', 'Phosphatidylcholine',      'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Major membrane phospholipid',       'LIPID MAPS', 'GP01', 'Verified', None),
+    ('PE',        'Glycerophospholipids', 'Phosphatidylethanolamine', 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Membrane phospholipid; ferroptosis substrate', 'LIPID MAPS', 'GP02', 'Verified', None),
+    ('PS',        'Glycerophospholipids', 'Phosphatidylserine',       'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Apoptosis marker when externalized', 'LIPID MAPS', 'GP03', 'Verified', None),
+    ('PA',        'Glycerophospholipids', 'Phosphatidic acid',        'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Signaling lipid; biosynthesis precursor', 'LIPID MAPS', 'GP10', 'Verified', None),
+    ('PG',        'Glycerophospholipids', 'Phosphatidylglycerol',     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Cardiolipin precursor; bacterial membranes', 'LIPID MAPS', 'GP04', 'Verified', None),
+    ('PI',        'Glycerophospholipids', 'Phosphatidylinositol',     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PI signaling pathway substrate',     'LIPID MAPS', 'GP06', 'Verified', None),
     ('BMP',       'Glycerophospholipids', 'Bis(monoacylglycero)phosphate', 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Lysosomal lipid',              'LIPID MAPS', 'GP0410', 'Verified', None),
     ('HBMP',      'Glycerophospholipids', 'Hemibismonoacylglycerophosphate', 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'BMP variant',                'LIPID MAPS', 'GP04',   'Verified', None),
     ('EtherPC',   'Glycerophospholipids', 'Ether-linked PC (plasmalogen)', 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Antioxidant membrane lipid',   'LIPID MAPS', 'GP01',   'Verified', None),
@@ -103,13 +101,13 @@ ENTRIES = [
     ('LNAPE',     'Glycerophospholipids', 'N-acyl PE',                 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Endocannabinoid precursor',          'LIPID MAPS', 'GP02',   'Verified', None),
     ('LNAPS',     'Glycerophospholipids', 'N-acyl PS',                 'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'N-acyl phospholipid',                'LIPID MAPS', 'GP03',   'Verified', None),
 
-    # --- Lysophospholipids (LIPID MAPS: GP, KEGG: map00564) ---
-    ('LPC',       'Lysophospholipids', 'Lyso-PC',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product; inflammatory mediator', 'KEGG', 'C04230', 'Verified', None),
-    ('LPE',       'Lysophospholipids', 'Lyso-PE',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product',                        'KEGG', 'C04438', 'Verified', None),
+    # --- Lysophospholipids (LIPID MAPS: GP) ---
+    ('LPC',       'Lysophospholipids', 'Lyso-PC',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product; inflammatory mediator', 'LIPID MAPS', 'GP01', 'Verified', None),
+    ('LPE',       'Lysophospholipids', 'Lyso-PE',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product',                        'LIPID MAPS', 'GP02', 'Verified', None),
     ('LPG',       'Lysophospholipids', 'Lyso-PG',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product',                        'LIPID MAPS', 'GP04',   'Verified', None),
     ('LPI',       'Lysophospholipids', 'Lyso-PI',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product; GPR55 ligand',           'LIPID MAPS', 'GP06',   'Verified', None),
     ('LPS',       'Lysophospholipids', 'Lyso-PS',                     'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'PLA2 product; phagocytosis signal',    'LIPID MAPS', 'GP03',   'Verified', None),
-    ('LPA',       'Lysophospholipids', 'Lysophosphatidic acid',       'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Potent signaling lipid; GPCR ligand',  'KEGG', 'C00681', 'Verified', None),
+    ('LPA',       'Lysophospholipids', 'Lysophosphatidic acid',       'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Potent signaling lipid; GPCR ligand',  'LIPID MAPS', 'GP10', 'Verified', None),
     ('EtherLPC',  'Lysophospholipids', 'Ether-linked lyso-PC',        'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Plasmalogen degradation product',      'LIPID MAPS', 'GP01',   'Verified', None),
     ('EtherLPE',  'Lysophospholipids', 'Ether-linked lyso-PE',        'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Plasmalogen degradation product',      'LIPID MAPS', 'GP02',   'Verified', None),
     ('EtherLPG',  'Lysophospholipids', 'Ether-linked lyso-PG',        'Glycerophospholipid metabolism', 'Membrane remodeling, Apoptosis', 'Ether lysophospholipid',               'LIPID MAPS', 'GP04',   'Verified', None),
@@ -123,10 +121,10 @@ ENTRIES = [
     ('EtherOxPC', 'Oxidized phospholipids', 'Oxidized ether-PC',      'Lipid peroxidation', 'Ferroptosis, Oxidative stress', 'Oxidized plasmalogen',                 'LIPID MAPS', 'GP01',   'Verified', None),
     ('EtherOxPE', 'Oxidized phospholipids', 'Oxidized ether-PE',      'Lipid peroxidation', 'Ferroptosis, Oxidative stress', 'Oxidized plasmalogen',                 'LIPID MAPS', 'GP02',   'Verified', None),
 
-    # --- Glycerolipids (LIPID MAPS: GL, KEGG: map00561) ---
-    ('TG',        'Glycerolipids', 'Triacylglycerol',                'Glycerolipid metabolism', 'Membrane remodeling', 'Energy storage lipid',                      'KEGG', 'C00422', 'Verified', None),
-    ('DG',        'Glycerolipids', 'Diacylglycerol',                 'Glycerolipid metabolism', 'Membrane remodeling', 'Signaling lipid; PKC activator',            'KEGG', 'C00165', 'Verified', None),
-    ('MG',        'Glycerolipids', 'Monoacylglycerol',               'Glycerolipid metabolism', 'Membrane remodeling', 'Lipase product; endocannabinoid (2-AG)',    'KEGG', 'C01885', 'Verified', None),
+    # --- Glycerolipids (LIPID MAPS: GL) ---
+    ('TG',        'Glycerolipids', 'Triacylglycerol',                'Glycerolipid metabolism', 'Membrane remodeling', 'Energy storage lipid',                      'LIPID MAPS', 'GL03', 'Verified', None),
+    ('DG',        'Glycerolipids', 'Diacylglycerol',                 'Glycerolipid metabolism', 'Membrane remodeling', 'Signaling lipid; PKC activator',            'LIPID MAPS', 'GL02', 'Verified', None),
+    ('MG',        'Glycerolipids', 'Monoacylglycerol',               'Glycerolipid metabolism', 'Membrane remodeling', 'Lipase product; endocannabinoid (2-AG)',    'LIPID MAPS', 'GL01', 'Verified', None),
     ('EtherTG',   'Glycerolipids', 'Ether-linked TG',                'Glycerolipid metabolism', 'Membrane remodeling', 'Ether glycerolipid',                        'LIPID MAPS', 'GL03',   'Verified', None),
     ('EtherDG',   'Glycerolipids', 'Ether-linked DG',                'Glycerolipid metabolism', 'Membrane remodeling', 'Ether glycerolipid',                        'LIPID MAPS', 'GL02',   'Verified', None),
     ('OxTG',      'Glycerolipids', 'Oxidized TG',                    'Glycerolipid metabolism', 'Membrane remodeling', 'Oxidized storage lipid',                    'LIPID MAPS', 'GL03',   'Verified', None),
@@ -135,14 +133,14 @@ ENTRIES = [
     ('MGMG',      'Glycerolipids', 'Monoacylglyceryl-glucoside',     'Glycerolipid metabolism', 'Membrane remodeling', 'Glycolipid',                                'LIPID MAPS', 'GL05',   'Verified', None),
     ('ADGGA',     'Glycerolipids', 'Acyl-diacylglyceryl-glucuronide', 'Glycerolipid metabolism', 'Membrane remodeling', 'Acidic glycerolipid',                      'LIPID MAPS', 'GL05',   'Verified', None),
 
-    # --- Fatty acids (LIPID MAPS: FA, KEGG: map00071) ---
-    ('FA',        'Fatty acids', 'Fatty acid',                       'Fatty acid metabolism', 'Oxidative stress', 'Free fatty acid; beta-oxidation substrate',       'KEGG', 'C00162', 'Verified', None),
+    # --- Fatty acids (LIPID MAPS: FA) ---
+    ('FA',        'Fatty acids', 'Fatty acid',                       'Fatty acid metabolism', 'Oxidative stress', 'Free fatty acid; beta-oxidation substrate',       'LIPID MAPS', 'FA01', 'Verified', None),
     ('OxFA',      'Fatty acids', 'Oxidized fatty acid',              'Fatty acid metabolism', 'Oxidative stress', 'ROS product; eicosanoid-like',                    'LIPID MAPS', 'FA01',   'Verified', None),
     ('FAHFA',     'Fatty acids', 'Fatty acid ester of hydroxyl FA',  'Fatty acid metabolism', 'Oxidative stress', 'Anti-inflammatory lipokine',                      'LIPID MAPS', 'FA07',   'Verified', None),
-    ('CAR',       'Fatty acids', 'Acylcarnitine',                    'Fatty acid metabolism', 'Oxidative stress', 'FA transport into mitochondria for beta-oxidation', 'KEGG', 'C02571', 'Verified', None),
+    ('CAR',       'Fatty acids', 'Acylcarnitine',                    'Fatty acid metabolism', 'Oxidative stress', 'FA transport into mitochondria for beta-oxidation', 'LIPID MAPS', 'FA07', 'Verified', None),
 
-    # --- Cardiolipins (LIPID MAPS: GP12, KEGG: map00564) ---
-    ('CL',        'Cardiolipins', 'Cardiolipin',                     'Mitochondrial lipid metabolism', 'Mitochondrial dysfunction, Apoptosis', 'Inner mitochondrial membrane; cytochrome c anchor', 'KEGG', 'C05980', 'Verified', None),
+    # --- Cardiolipins (LIPID MAPS: GP12) ---
+    ('CL',        'Cardiolipins', 'Cardiolipin',                     'Mitochondrial lipid metabolism', 'Mitochondrial dysfunction, Apoptosis', 'Inner mitochondrial membrane; cytochrome c anchor', 'LIPID MAPS', 'GP12', 'Verified', None),
     ('MLCL',      'Cardiolipins', 'Monolysocardiolipin',             'Mitochondrial lipid metabolism', 'Mitochondrial dysfunction, Apoptosis', 'CL remodeling intermediate (tafazzin substrate)', 'LIPID MAPS', 'GP12', 'Verified', 'Barth syndrome marker'),
     ('DLCL',      'Cardiolipins', 'Dilysocardiolipin',               'Mitochondrial lipid metabolism', 'Mitochondrial dysfunction, Apoptosis', 'CL degradation product',                         'LIPID MAPS', 'GP12', 'Verified', None),
 
@@ -155,19 +153,19 @@ ENTRIES = [
     ('GPNAE',     'N-acyl amides', 'Glycerophospho-NAE',             'Endocannabinoid / signaling', 'Signaling', 'NAE biosynthesis intermediate',                     'LIPID MAPS', 'FA08',   'Verified', None),
     ('VAE',       'N-acyl amides', 'Vitamin A ester (retinyl ester)', 'Endocannabinoid / signaling', 'Signaling', 'Retinoid signaling',                               'LIPID MAPS', 'PR01',   'Verified', None),
 
-    # --- Sterols and bile acids (LIPID MAPS: ST, KEGG: map00100/map00120) ---
-    ('ST',        'Sterols', 'Sterol',                               'Sterol / bile acid metabolism', 'Membrane remodeling', 'Membrane structural component',         'KEGG', 'C00370', 'Verified', None),
-    ('CE',        'Sterols', 'Cholesterol ester',                    'Sterol / bile acid metabolism', 'Membrane remodeling', 'Cholesterol storage/transport form',     'KEGG', 'C02530', 'Verified', None),
+    # --- Sterols and bile acids (LIPID MAPS: ST) ---
+    ('ST',        'Sterols', 'Sterol',                               'Sterol / bile acid metabolism', 'Membrane remodeling', 'Membrane structural component',         'LIPID MAPS', 'ST01', 'Verified', None),
+    ('CE',        'Sterols', 'Cholesterol ester',                    'Sterol / bile acid metabolism', 'Membrane remodeling', 'Cholesterol storage/transport form',     'LIPID MAPS', 'ST01', 'Verified', None),
     ('BRSE',      'Sterols', 'Brassicasterol ester',                 'Sterol / bile acid metabolism', 'Membrane remodeling', 'Plant sterol ester',                     'LIPID MAPS', 'ST01',   'Verified', None),
     ('CASE',      'Sterols', 'Campesterol ester',                    'Sterol / bile acid metabolism', 'Membrane remodeling', 'Plant sterol ester',                     'LIPID MAPS', 'ST01',   'Verified', None),
     ('STSE',      'Sterols', 'Stigmasterol ester',                   'Sterol / bile acid metabolism', 'Membrane remodeling', 'Plant sterol ester',                     'LIPID MAPS', 'ST01',   'Verified', None),
     ('SISE',      'Sterols', 'Sitosterol ester',                     'Sterol / bile acid metabolism', 'Membrane remodeling', 'Plant sterol ester',                     'LIPID MAPS', 'ST01',   'Verified', None),
     ('EGSE',      'Sterols', 'Ergosterol ester',                     'Sterol / bile acid metabolism', 'Membrane remodeling', 'Fungal sterol ester',                    'LIPID MAPS', 'ST01',   'Verified', None),
     ('DSMSE',     'Sterols', 'Desmosterol ester',                    'Sterol / bile acid metabolism', 'Membrane remodeling', 'Cholesterol biosynthesis intermediate',  'LIPID MAPS', 'ST01',   'Verified', None),
-    ('BileAcid',  'Sterols', 'Bile acid',                            'Sterol / bile acid metabolism', 'Membrane remodeling', 'Cholesterol catabolite; FXR ligand',     'KEGG', 'C00695', 'Verified', None),
+    ('BileAcid',  'Sterols', 'Bile acid',                            'Sterol / bile acid metabolism', 'Membrane remodeling', 'Cholesterol catabolite; FXR ligand',     'LIPID MAPS', 'ST04', 'Verified', None),
     ('BASulfate', 'Sterols', 'Bile acid sulfate',                    'Sterol / bile acid metabolism', 'Membrane remodeling', 'Sulfated bile acid conjugate',            'LIPID MAPS', 'ST04',   'Verified', None),
-    ('Vitamin_D', 'Sterols', 'Vitamin D metabolite',                 'Sterol / bile acid metabolism', 'Membrane remodeling', 'Secosteroid hormone',                    'KEGG', 'C05443', 'Verified', None),
-    ('CoQ',       'Sterols', 'Coenzyme Q (ubiquinone)',              'Sterol / bile acid metabolism', 'Membrane remodeling', 'Mitochondrial electron carrier; antioxidant', 'KEGG', 'C00399', 'Verified', 'Also relevant to ferroptosis defense'),
+    ('Vitamin_D', 'Sterols', 'Vitamin D metabolite',                 'Sterol / bile acid metabolism', 'Membrane remodeling', 'Secosteroid hormone',                    'LIPID MAPS', 'ST03', 'Verified', None),
+    ('CoQ',       'Sterols', 'Coenzyme Q (ubiquinone)',              'Sterol / bile acid metabolism', 'Membrane remodeling', 'Mitochondrial electron carrier; antioxidant', 'LIPID MAPS', 'PR0201', 'Verified', 'Also relevant to ferroptosis defense'),
     ('DCAE',      'Sterols', 'Deoxycholic acid ester',               'Sterol / bile acid metabolism', 'Membrane remodeling', 'Secondary bile acid conjugate',          'LIPID MAPS', 'ST04',   'Verified', None),
     ('GDCAE',     'Sterols', 'Glycodeoxycholic acid ester',          'Sterol / bile acid metabolism', 'Membrane remodeling', 'Glycine-conjugated bile acid',           'LIPID MAPS', 'ST04',   'Verified', None),
     ('GLCAE',     'Sterols', 'Glycolithocholic acid ester',          'Sterol / bile acid metabolism', 'Membrane remodeling', 'Glycine-conjugated bile acid',           'LIPID MAPS', 'ST04',   'Verified', None),
@@ -177,15 +175,15 @@ ENTRIES = [
     ('TDCAE',     'Sterols', 'Taurodeoxycholic acid ester',          'Sterol / bile acid metabolism', 'Membrane remodeling', 'Taurine-conjugated bile acid',           'LIPID MAPS', 'ST04',   'Verified', None),
     ('TLCAE',     'Sterols', 'Taurolithocholic acid ester',          'Sterol / bile acid metabolism', 'Membrane remodeling', 'Taurine-conjugated bile acid',           'LIPID MAPS', 'ST04',   'Verified', None),
 
-    # --- Glyco/Sulfo/Gangliosides (LIPID MAPS: SP06, KEGG: map00600) ---
+    # --- Glyco/Sulfo/Gangliosides (LIPID MAPS: SP06) ---
     ('SHexCer',   'Glyco/Sulfo/Gangliosides', 'Sulfatide (sulfohexosylceramide)', 'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Myelin component; immune modulator', 'LIPID MAPS', 'SP0602', 'Verified', None),
     ('SL',        'Glyco/Sulfo/Gangliosides', 'Sulfonolipid',        'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Bacterial sphingolipid analogue',   'LIPID MAPS', 'SP06',   'Verified', None),
     ('SHex',      'Glyco/Sulfo/Gangliosides', 'Sulfohexose',         'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Sulfated glycolipid',               'LIPID MAPS', 'SP06',   'Verified', None),
     ('SSulfate',  'Glyco/Sulfo/Gangliosides', 'Sterol sulfate',      'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Sulfated lipid',                    'LIPID MAPS', 'SP06',   'Verified', None),
     ('MIPC',      'Glyco/Sulfo/Gangliosides', 'Mannosyl-inositol phosphoceramide', 'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Yeast sphingolipid',  'LIPID MAPS', 'SP06',   'Verified', None),
-    ('GM3',       'Glyco/Sulfo/Gangliosides', 'Ganglioside GM3',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Simplest ganglioside; insulin signaling modulator', 'KEGG', 'C04730', 'Verified', None),
+    ('GM3',       'Glyco/Sulfo/Gangliosides', 'Ganglioside GM3',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Simplest ganglioside; insulin signaling modulator', 'LIPID MAPS', 'SP0601', 'Verified', None),
     ('NGcGM3',    'Glyco/Sulfo/Gangliosides', 'N-glycolyl GM3',      'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Non-human ganglioside variant',     'LIPID MAPS', 'SP06',   'Verified', None),
-    ('GD1a',      'Glyco/Sulfo/Gangliosides', 'Ganglioside GD1a',    'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Major brain ganglioside',            'KEGG', 'C04927', 'Verified', None),
+    ('GD1a',      'Glyco/Sulfo/Gangliosides', 'Ganglioside GD1a',    'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Major brain ganglioside',            'LIPID MAPS', 'SP0601', 'Verified', None),
     ('GD1b',      'Glyco/Sulfo/Gangliosides', 'Ganglioside GD1b',    'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Brain ganglioside',                  'LIPID MAPS', 'SP0601', 'Verified', None),
     ('GD2',       'Glyco/Sulfo/Gangliosides', 'Ganglioside GD2',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Tumor-associated ganglioside',       'LIPID MAPS', 'SP0601', 'Verified', None),
     ('GD3',       'Glyco/Sulfo/Gangliosides', 'Ganglioside GD3',     'Sphingolipid metabolism', 'Apoptosis, Membrane remodeling', 'Pro-apoptotic ganglioside',           'LIPID MAPS', 'SP0601', 'Verified', None),

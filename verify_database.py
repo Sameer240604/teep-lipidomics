@@ -1,12 +1,8 @@
 """
-Verify every entry in lipid_knowledge.db against LIPID MAPS classification
-and KEGG compound database.
+Verify every entry in lipid_knowledge.db against the LIPID MAPS classification.
 
-LIPID MAPS verification: checks that the source_reference code (e.g. SP0201)
-exists in the official LIPID MAPS classification hierarchy.
-
-KEGG verification: checks that KEGG compound IDs resolve to the expected
-compound name via the KEGG REST API.
+Checks that each source_reference code (e.g. SP0201) exists in the official
+LIPID MAPS classification hierarchy.
 
 Outputs: database_verification_report.csv
 """
@@ -61,39 +57,12 @@ LIPID_MAPS_VALID_CODES = {
     'SP0601': 'Gangliosides',
     'SP0602': 'Sulfoglycosphingolipids (sulfatides)',
     'ST01': 'Sterols',
+    'ST03': 'Secosteroids (Vitamin D)',
     'ST04': 'Bile acids and derivatives',
     'PR01': 'Isoprenoids',
     'PR02': 'Quinones and hydroquinones',
     'PR0201': 'Ubiquinones',
 }
-
-# Correct KEGG compound IDs (verified via KEGG REST API 2026-06-25)
-KEGG_VERIFIED = {
-    'C00157': 'Phosphatidylcholine',
-    'C00162': 'Fatty acid',
-    'C00165': 'Diacylglycerol',
-    'C00344': 'Phosphatidylglycerol',
-    'C00370': 'Sterol',
-    'C00399': 'Ubiquinone',
-    'C00416': 'Phosphatidate',
-    'C00422': 'Triacylglycerol',
-    'C00681': '1-Acyl-sn-glycerol 3-phosphate',
-    'C00695': 'Cholic acid',
-    'C00350': 'Phosphatidylethanolamine',
-    'C01194': '1-Phosphatidyl-D-myo-inositol',
-    'C01885': '1-Acylglycerol',
-    'C02112': '2-Acylglycerol',
-    'C02530': 'Cholesterol ester',
-    'C02571': 'O-Acetylcarnitine',
-    'C02737': 'Phosphatidylserine',
-    'C04230': '1-Acyl-sn-glycero-3-phosphocholine',
-    'C04438': '1-Acyl-sn-glycero-3-phosphoethanolamine',
-    'C04730': 'GM3',
-    'C04927': 'GD1a',
-    'C05443': 'Vitamin D3',
-    'C05980': 'Cardiolipin',
-}
-
 
 def verify_database():
     conn = sqlite3.connect(DB_PATH)
@@ -119,24 +88,6 @@ def verify_database():
                 detail = f"Code {ref} not found in LIPID MAPS classification extract"
                 errors.append(f"{ont}: {detail}")
 
-        elif src == 'KEGG':
-            if ref in KEGG_VERIFIED:
-                status = 'VERIFIED'
-                detail = f"KEGG {ref} = {KEGG_VERIFIED[ref]}"
-
-                # Check for known wrong assignments
-                if ont == 'PS' and ref == 'C02112':
-                    status = 'ERROR'
-                    detail = f"KEGG {ref} is 2-Acylglycerol, not Phosphatidylserine. Should be C02737."
-                    errors.append(f"{ont}: {detail}")
-                elif ont == 'Vitamin_D' and ref == 'C00166':
-                    status = 'ERROR'
-                    detail = f"KEGG {ref} is Phenylpyruvate, not Vitamin D. Should be C05443."
-                    errors.append(f"{ont}: {detail}")
-            else:
-                status = 'ID_NOT_IN_VERIFIED_SET'
-                detail = f"KEGG {ref} not in pre-verified set"
-                errors.append(f"{ont}: {detail}")
         else:
             status = 'UNKNOWN_SOURCE'
             detail = f"Source database '{src}' not recognized"
